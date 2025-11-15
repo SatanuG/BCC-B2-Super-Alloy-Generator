@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bcc_b2_superalloy_generator"
+version = "0.1.0"
+description = "LLM-based BCC/B2 alloy design and evaluation tools"
+requires-python = ">=3.9"
+
+dependencies = [
+    "pandas",
+    "numpy",
+    "matminer",
+    "pymatgen",
+    "scipy",
+    "smact",
+    "matplotlib",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*", "eval*"]
+
+[tool.setuptools.package-dir]
+src = "src"
+eval = "eval"

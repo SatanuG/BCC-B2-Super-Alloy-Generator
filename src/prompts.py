@@ -1,0 +1,22 @@
+tchea_elements = [
+                'Al', 'B', 'C', 'Co', 'Cr', 'Cu', 'Fe', 'Hf', 'Ir', 
+                'Mn', 'Mo', 'N', 'Nb', 'Ni', 'Re', 'Rh', 'Ru', 'Si', 
+                'Sn', 'Ta', 'Ti', 'V', 'W', 'Y', 'Zn', 'Zr'
+            ]
+limit_elements = "".join(element+", " if i != len(tchea_elements)-1 else element+"." for i, element in enumerate(tchea_elements))
+
+
+
+prompt_bcc_b2 = f"Suggest a BCC-structured composition and a B2-structured composition, where the BCC and the B2 are likely to form an intermetallic alloy with high yield strength at high heat. Additionally, suggest a volume percentage for the B2 composition within the alloy."
+condition1 = f"Restriction 1: Use XML style tags to encapsulate the output values, example: <tag>XYZ</tag>."
+condition2 = f"Restriction 2: All the compositions should be limited to the following elements: {limit_elements}"
+
+prompt_bcc = "Suggest a BCC-structured composition, where the BCC is composed of elements that tend to form BCC at all temperatures and at high temperatures. This BCC composition may not exist but can be considered logically possible."
+
+prompt_b2 = "Suggest a B2-structured composition, where the B2 is composed of elements that tend to form B2 at all temperatures and at high temperatures. This B2 composition may not exist but can be considered logically possible."
+
+
+pretrained_model_prompt = f"A BCC-B2 intermetallic alloy consists of a disordered body-centered cubic (BCC) parent matrix and an ordered B2 precipitate, each existing in the material as some fractional percentage. Suggest a BCC-structured composition and a B2-structured composition, where the BCC and the B2 are likely to form an intermetallic alloy with high yield strength at high heat. Additionally, suggest a volume percentage for the B2 composition within the alloy."
+
+known_prompting = '''Known BCCs include: [Ti34(VMo)33, Zr67Ti33, V2Cr2W, V2Cr2Fe, TiCrMo2, Mo33W67, Ti(NbV)2, Hf2Ti2V, Zr2Ti2V, V34(CrFe)33, Nb33Mo67, Ti3V, Zr34(TiNb)33, HfTi, Hf2TiNb, CrMo2W, Ti67V33, TiNb2V, V33Mo67, ZrTi3, Ti2V2Cr, Zr33Ti67, V2CrMo2, Zr33Nb67, Ti2NbMo2, Ti34(NbV)33, NbV2W, Ti34(MoW)33, MoW3, Zr67Nb33, Ti2Nb2W, Ti34(CrMo)33, Ti2NbW, TiV2W, Hf(TiNb)2, V2CrFe2, V67Fe33, Zr2TiNb, TiNb2W, TiNbW2, TiVCr2, ZrNb, Nb3V, V2CrMo, TiV2Mo, V67W33, Cr33Fe67, Hf2Ti2Mo, CrFe3, Nb67Mo33, TiV, Nb67V33, Ti2NbW2, Nb2Mo2W, TiV3, Cr3Fe, Cr3Mo, Cr67Mo33, V2Cr2Mo, TiNbMo2, Nb2VW, Hf(ZrTi)2, Ti2VMo2, Mo67W33, TiMo3, Nb(MoW)2, TiV2Cr, NbMo2W, NbCrMo2, Ti33V67, VMoW2, NbW, MoW, Ti2VW2, Hf34(ZrTi)33, V3W, VW3, Ti2Nb2V, Ti33Nb67, V3Fe, V2FeW, Ti2VCr, V(CrFe)2, Ti2V2W, Ti2CrMo2, Nb3Mo, TiW3, Hf34(ZrNb)33, Ti67Mo33, Ti34(VCr)33, Ti2VMo, Hf33Ti67, TiFe, Ti33W67, V33Mo33W34, V3Mo, TiVW2, HfZrTi2, Zr3Nb, Ti2MoW2, Ti3Mo, Ti(VW)2, CrFe, V3Cr, NbMo3, Ti2Nb2Mo, Ti2VCr2, NbV, Ti(MoW)2, Nb2VMo, NbVW2, Ti(CrMo)2, Hf2Ti2Nb, Zr2Ti2Nb, Hf34(NbMo)33, Ti2MoW, HfNb2V, HfTi2V, Ti2V2Mo, Ti33Mo67, Nb33Mo33W34, TiNbV2, CrMo, Ti2NbMo, TiMo2W, V(MoW)2, ZrNb3, Ti34(NbMo)33, Hf(ZrNb)2, V67Cr33, NbV3, ZrNb2V, Ti2CrMo, Nb67W33, HfTiNb2, Nb33W67, VCr, NbMo, V2MoW2, V67Mo33, VMo, Nb2VMo2, Ti2VW, Hf34(TiNb)33, Ti67Nb33, Ti2NbV, Zr(TiNb)2, VW, HfTi3, Cr67Fe33, Ti(NbMo)2, V33Cr67, TiVMo2, CrMo3, Nb33V67, VFe3, Nb2V2W, Ti(VCr)2, ZrTi2V, TiMo, Cr33Mo67, Nb3W, Nb(VW)2, HfTi2Nb, Hf2ZrTi2, TiNb2Mo, Ti2NbV2, V2CrW2, Zr2TiNb2, ZrTiNb2, TiNb, NbW3, VMo3, Mo3W, Nb2VW2, HfZr2Ti, Ti2Mo2W, V33W67, Zr3Ti, ZrTi2Nb, Nb2MoW, Hf(NbMo)2, NbMoW2, V2CrFe, TiCr2Mo, TiNb3, V2Mo2W, HfTi2Mo, VCr3, V2MoW, Nb33V33W34, VCr2Mo, ZrTi, TiMoW2, VMo2W, Nb2MoW2, VCr2Fe, V2CrW, Ti3Nb, HfZr2Nb, Ti3Cr, Ti(VMo)2, Ti(NbW)2, Ti34(VW)33, ZrTi2Fe, Ti34(NbW)33, NbVMo2]
+Known B2s include: [HfZrRu2, TiRu, Ti2FeIr, AlVFeRh, ZrTiRu2, AlVCoRu, Ti2FeRu, NbRu, HfTiCo2, Al2FeRu, TiAlRh2, AlVFe, Ti2CoIr, Ti2FeRh, MnAl2Co, HfVRu2, HfAlRu2, TiAlCoIr, YIr, AlCo, MnAlFe2, ZrCo, Al2IrRh, AlRh, Y2IrRh, TiAlFeRu, Al2FeRh, AlVFeCo, VRu, Ti2ZnFe, Ti2VRh, AlVFeRu, YZn, TaRu, Al2IrRu, TiAlFeCo, TiIr, AlFe, Ti101Zn99, ZnNi, ZrAlRu2, Al2FeIr, Ti2ZnCo, Ti2CoRh, Y2ZnIr, Al2CoIr, TiRh, Ti2IrRh, Al99Ni100, MnAlCo2, AlRu, TiAlVRh, Al2VFe, HfRu, TiNi, Al50V50Ir50Ru49, MnAlRh2, TiAlFeRh, TiAlFeIr, Al2RuRh, Ti2RuRh, MnAl2Fe, Al2FeCo, MnAlCoRh, Al2CoRh, TiCo, TiAlCoRh, MnAlVCo, ZrTiCo2, Y2ZnRh, Al67V66Ru67, Mn66(AlCo)67, YRh, Ti2ZnIr, MnAlFeCo, ZrRu, Al2CoRu, Ti2CoRu, Al67V66Co67, Ti2FeCo, Hf2CoRu, HfCo, AlVFe2, TiFe, AlVRu2, AlIr, TiAlRuRh, Ti2IrRu]'''
